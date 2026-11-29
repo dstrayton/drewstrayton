@@ -282,3 +282,60 @@ nav .nav-contact:hover { background:var(--blue-hover); color:white; }
  .project-card h3 { font-size:24px; }
  .project-card p { font-size:15px; }
 }
+
+/* Pediatric SpO2 case study. */
+.case-heading { padding-top:42px; padding-bottom:34px; }
+.case-heading h1 { font-size:clamp(48px,7vw,90px); letter-spacing:-3.5px; line-height:1.04; }
+.case-heading .intro { max-width:730px; font-size:20px; }
+.case-heading .tags { margin-top:25px; }
+.case-media { margin:0; }
+.case-media-box { position:relative; aspect-ratio:4/3; border:1px solid #c9d1df; background:#f4f7fb; overflow:hidden; }
+.case-media-placeholder { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:24px; text-align:center; color:#547096; background-image:linear-gradient(#46699412 1px,transparent 1px),linear-gradient(90deg,#46699412 1px,transparent 1px); background-size:25px 25px; }
+.case-media-placeholder>span { font-family:monospace; font-size:36px; font-weight:300; line-height:1; color:var(--blue); }
+.case-media-placeholder strong { font-size:16px; font-weight:500; }
+.case-media-placeholder small,.case-video-placeholder small { font:10px monospace; letter-spacing:2px; }
+.case-media-placeholder[hidden],.case-photo[hidden] { display:none; }
+.case-media-box .case-photo { width:100%; height:100%; object-fit:contain; background:var(--background); }
+.case-hero .case-media-box { aspect-ratio:2/1; }
+.case-media figcaption { font-size:12px; color:var(--muted); line-height:1.7; margin-top:10px; }
+.case-overview { display:grid; grid-template-columns:1.1fr 1.1fr 1fr; gap:38px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:28px 0; margin:36px 0 0; }
+.case-overview .eyebrow { margin-bottom:10px; }
+.case-overview p:last-child { color:var(--muted); font-size:14px; margin:0; }
+.case-stage { display:grid; grid-template-columns:85px minmax(0,1fr); gap:30px; padding:55px 0; border-bottom:1px solid #d4d9e0; }
+.case-stage-number { color:var(--blue); font-family:Georgia,serif; font-style:italic; font-size:48px; line-height:1; padding-top:2px; }
+.case-stage .eyebrow { margin-bottom:14px; }
+.case-stage h2 { font-size:36px; max-width:780px; }
+.case-body-copy { max-width:790px; color:#455267; font-size:17px; line-height:1.8; }
+.case-media-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; margin-top:28px; }
+.case-media-grid.single { grid-template-columns:1fr; }
+.case-media-grid.single .case-media-box { aspect-ratio:1.9; }
+.case-motion { padding:50px 0; }
+.case-motion video { display:block; width:100%; max-height:650px; background:#eef3fa; margin:24px 0 12px; }
+.case-video-placeholder { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:260px; border:1px dashed #9aacc4; color:#547096; background:#f2f6fb; margin:24px 0 12px; }
+.case-video-placeholder>span { font-size:48px; color:var(--blue); line-height:1; margin-bottom:16px; }
+.case-video-placeholder p { margin-bottom:8px; }
+.case-motion>.muted { font-size:13px; }
+.case-takeaway { border-top:1px solid var(--line); display:grid; grid-template-columns:1fr 1.4fr; gap:65px; padding:50px 0 65px; }
+.case-takeaway h3 { margin-top:26px; font-size:20px; }
+.case-takeaway p,.case-takeaway li { color:#455267; font-size:16px; line-height:1.8; }
+.case-takeaway ul { padding-left:20px; }
+.case-takeaway li { padding-bottom:7px; }
+.case-takeaway .case-scope { font-size:12px; border-left:2px solid var(--blue); padding-left:14px; margin:26px 0; }
+@media(max-width:760px) { .case-overview { gap:22px; } .case-stage { grid-template-columns:50px minmax(0,1fr); gap:20px; } .case-stage h2 { font-size:30px; } .case-takeaway { gap:30px; } }
+@media(max-width:600px) {
+ .case-heading { padding-top:30px; }
+ .case-heading h1 { font-size:52px; letter-spacing:-2px; }
+ .case-heading .intro { font-size:18px; }
+ .case-hero .case-media-box { aspect-ratio:4/3; }
+ .case-overview { grid-template-columns:1fr; gap:22px; padding:24px 0; }
+ .case-stage { grid-template-columns:1fr; gap:18px; padding:35px 0; }
+ .case-stage-number { font-size:35px; }
+ .case-stage h2 { font-size:30px; }
+ .case-body-copy { font-size:16px; }
+ .case-media-grid { grid-template-columns:1fr; }
+ .case-media-grid.single .case-media-box { aspect-ratio:4/3; }
+ .case-takeaway { grid-template-columns:1fr; gap:20px; padding:35px 0; }
+ .case-motion { padding:35px 0; }
+ .case-motion h2 { font-size:30px; }
+ .case-video-placeholder { min-height:210px; }
+}
