@@ -29,7 +29,7 @@ const portfolio = {
     {
       "id": "design-build",
       "title": "Cystoscope Design",
-      "category": "Medical device design",
+      "category": "Conceptual Design",
       "year": "",
       "summary": "A handheld cystoscope design study spanning concept sketches, CAD development, component integration, manufacturing, and structural analysis.",
       "image": "assets/images/Cystoscope.PNG",
@@ -48,49 +48,79 @@ const portfolio = {
       "outcome": "...",
       "gallery": [],
       "link": "",
-      "linkLabel": "View project"
+      "linkLabel": "View project",
+      "previewKind": "cystoscope"
     },
     {
-      "id": "prototype",
-      "title": "Example Project",
-      "category": "Example Project",
-      "year": "20XX",
-      "summary": "Project Intro",
+      "id": "spo2-clip",
+      "title": "Pediatric SpO₂ Clip",
+      "category": "Conceptual Design",
+      "year": "",
+      "summary": "A pediatric pulse oximeter clip concept focused on helping the sensor stay in place on small, active hands.",
       "image": "",
-      "imageAlt": "My image",
+      "imageAlt": "Pediatric SpO₂ Clip project image",
+      "previewKind": "spo2",
       "tools": [
-        "...",
-        "..."
+        "Product design",
+        "Prototyping"
       ],
-      "role": "My contribution",
-      "timeline": "Project duration",
-      "challenge": "...",
-      "process": "...",
-      "outcome": "...",
+      "role": "Project details coming soon.",
+      "timeline": "Project timeline coming soon.",
+      "challenge": "A closer look at the design brief and the problem behind this project is coming soon.",
+      "process": "Concept sketches, design decisions, and development images will be added here.",
+      "outcome": "The finished design and project reflections will be added here.",
       "gallery": [],
       "link": "",
-      "linkLabel": "View project files"
+      "linkLabel": "View project",
+      "placeholder": true
     },
     {
-      "id": "electronics",
-      "title": "Example Project",
-      "category": "Example Project",
-      "year": "20XX",
-      "summary": "Project intro",
+      "id": "disc-golf-simulator",
+      "title": "Disc Golf Simulator",
+      "category": "Design & Build",
+      "year": "",
+      "summary": "A senior design project combining disc-mounted sensors and a simulated environment to turn a physical throw into a digital experience.",
       "image": "",
-      "imageAlt": "...",
+      "imageAlt": "Disc Golf Simulator project image",
+      "previewKind": "disc",
       "tools": [
-        "...",
-        "..."
+        "Senior design",
+        "Sensors",
+        "Interactive experience"
       ],
-      "role": "My specific contribution",
-      "timeline": "Project duration",
-      "challenge": "...",
-      "process": "...",
-      "outcome": "...",
+      "role": "Project details coming soon.",
+      "timeline": "Project timeline coming soon.",
+      "challenge": "A closer look at the design brief and the problem behind this project is coming soon.",
+      "process": "Concept sketches, design decisions, and development images will be added here.",
+      "outcome": "The finished design and project reflections will be added here.",
       "gallery": [],
       "link": "",
-      "linkLabel": "View code"
+      "linkLabel": "View project",
+      "placeholder": true
+    },
+    {
+      "id": "crayola-boat",
+      "title": "Crayola Boat",
+      "category": "Design & Build",
+      "year": "",
+      "summary": "A Crayola-inspired boat designed and built for the Charlotte BYOB competition.",
+      "image": "",
+      "imageAlt": "Crayola Boat project image",
+      "previewKind": "boat",
+      "tools": [
+        "Boat design",
+        "Fabrication",
+        "Competition"
+      ],
+      "role": "Project details coming soon.",
+      "timeline": "Project timeline coming soon.",
+      "challenge": "A closer look at the design brief and the problem behind this project is coming soon.",
+      "process": "Concept sketches, design decisions, and development images will be added here.",
+      "outcome": "The finished design and project reflections will be added here.",
+      "gallery": [],
+      "link": "",
+      "linkLabel": "View project",
+      "placeholder": true
     }
   ],
   "resume": {

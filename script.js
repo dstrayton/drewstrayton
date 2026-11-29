@@ -6,8 +6,19 @@ const tags = (items) => items.map(t => `<span class="tag">${e(t)}</span>`).join(
 function artwork(index = 0) {
   return `<div class="blueprint art-${index % 3}" aria-hidden="true"><div class="grid"></div><div class="shape shape-one"></div><div class="shape shape-two"></div><span class="drawing-label">CONCEPT / ${String(index + 1).padStart(2, '0')}</span><span class="cross">+</span></div>`;
 }
+// Lightweight illustrations stand in for project photography until images are added.
+function projectPreview(p, i) {
+ const illustrations = {
+ cystoscope: `<path d="M112 94q0-17 17-17h75q20 0 20 18v31q0 15-15 15h-40l-5 63h-30l-9-63h-13Z M224 99h101q14 0 14 13t-14 13H224 M144 94h51v27h-51Z M144 148h17 M142 177h20 M339 111h33"/><circle cx="125" cy="104" r="4"/>`,
+ spo2: `<path d="m120 121 102-45q22-9 38 7l50 51q13 15-8 25l-98 42q-16 8-32-6l-49-44q-14-12-3-30Z M125 150l81 28 103-44 M204 178v23 M154 112l59-26 42 38-60 26Z M253 182q75 1 67 46t-77 13l-57-31"/><path d="m184 118 8-3 7 9 6-27 12 14 15-6"/>`,
+ disc: `<ellipse cx="135" cy="147" rx="65" ry="20"/><path d="M70 147v9q65 38 130 0v-9 M184 118Q263 39 343 105" stroke-dasharray="5 7"/><rect x="267" y="119" width="107" height="74" rx="4"/><path d="M319 193v24m-28 0h58 M281 177l19-19 19 8 35-28"/><circle cx="135" cy="147" r="7"/>`,
+ boat: `<path d="m78 158 56 59h165l47-59Z M100 181h229 M134 217l-9 9m174-9 7 9 M115 158V98l16-34 16 34v60 M164 158V82l16-34 16 34v76 M213 158V99l16-34 16 34v59 M262 158V85l16-34 16 34v73 M115 112h32m17-15h32m17 30h32m17-25h32 M61 239q23-13 46 0t46 0 46 0 46 0 46 0 46 0 46 0"/>`
+ };
+ return `<div class="project-placeholder preview-${e(p.previewKind || 'cystoscope')}" aria-hidden="true"><span class="preview-number">${String(i+1).padStart(2,'0')}</span><svg viewBox="0 0 440 280" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${illustrations[p.previewKind] || illustrations.cystoscope}</svg><span class="preview-label">PROJECT IMAGE TO COME</span><span class="preview-cross">+</span></div>`;
+}
 function projectImage(p, i) {
-  return p.image ? `<img src="${safeURL(p.image)}" alt="${e(p.imageAlt)}" loading="lazy">` : artwork(i);
+ // Keep the illustration underneath so a missing local image never leaves a broken preview.
+ return `<div class="project-visual">${projectPreview(p,i)}${p.image ? `<img class="project-photo" src="${safeURL(p.image)}" alt="${e(p.imageAlt)}" loading="lazy">` : ''}</div>`;
 }
 function card(p, i) {
   const destination = p.page
@@ -44,11 +55,15 @@ function home() {
  <section class="contact-strip"><div><p class="eyebrow">LET’S CONNECT</p><h2>Let’s make something meaningful.</h2></div><a class="button primary" href="mailto:${e(portfolio.email)}">Get in touch ↗</a></section>`;
 }
 function work() {
- return `<section class="page-heading"><p class="eyebrow">THE PORTFOLIO</p><h1>Work, in detail.</h1><p class="intro">A closer look at the problems, process, and prototypes behind each project.</p></section><section class="work-section"><div class="filters" role="group" aria-label="Filter projects">${['All', ...new Set(portfolio.projects.map(p => p.category))].map((c, i) => `<button class="filter ${i === 0 ? 'active' : ''}" aria-pressed="${i === 0}" data-filter="${e(c)}">${e(c)}</button>`).join('')}</div><div class="project-grid" id="project-list">${portfolio.projects.map(card).join('')}</div></section>`;
+ const groups = [
+  ['Conceptual Design', 'Exploring ideas through mechanical design, prototyping, and iteration.'],
+  ['Design & Build', 'Projects brought to life through fabrication, electronics, and hands-on making.']
+ ];
+ return `<section class="page-heading work-heading"><p class="eyebrow">THE PORTFOLIO / SELECTED PROJECTS</p><h1>Ideas explored.<br><em>Things built.</em></h1><p class="intro">From medical device concepts to hands-on builds, a selection of projects at the intersection of engineering and imagination.</p><div class="work-index"><a href="#work-conceptual" data-work-jump="work-conceptual">01 / Conceptual Design ↓</a><a href="#work-build" data-work-jump="work-build">02 / Design &amp; Build ↓</a></div></section><div class="work-section">${groups.map(([name,description],j)=>`<section class="work-group" id="${j===0?'work-conceptual':'work-build'}" aria-labelledby="work-group-${j}"><header class="work-group-heading"><div><p class="eyebrow">${String(j+1).padStart(2,'0')} / ${j===0?'EXPLORE & REFINE':'MAKE & TEST'}</p><h2 id="work-group-${j}">${e(name)}</h2></div><p>${description}</p></header><div class="project-grid">${portfolio.projects.map((p,i)=>({p,i})).filter(({p})=>p.category===name).map(({p,i})=>card(p,i)).join('')}</div></section>`).join('')}</div><section class="contact-strip"><div><p class="eyebrow">HAVE SOMETHING IN MIND?</p><h2>Let’s make something meaningful.</h2></div><a class="button primary" href="mailto:${e(portfolio.email)}">Let’s talk ↗</a></section>`;
 }
 function project(p) {
  const i = portfolio.projects.indexOf(p);
- return `<section class="page-heading"><a class="text-link" href="#portfolio">← All projects</a><p class="eyebrow project-eyebrow">${e(p.category)} / ${e(p.year)}</p><h1>${e(p.title)}</h1><p class="intro">${e(p.summary)}</p><div class="tags">${tags(p.tools)}</div></section><div class="detail-cover">${projectImage(p,i)}</div><section class="project-body section"><aside><p class="eyebrow">MY ROLE</p><p>${e(p.role)}</p><p class="eyebrow">TIMELINE</p><p>${e(p.timeline)}</p>${p.link ? `<a class="text-link" href="${safeURL(p.link)}" target="_blank" rel="noopener noreferrer">${e(p.linkLabel)} ↗</a>` : ''}</aside><div>${[['01','The challenge',p.challenge],['02','The process',p.process],['03','The outcome',p.outcome]].map(([n,t,c])=>`<article class="story"><p class="eyebrow">${n}</p><h2>${t}</h2><p>${e(c)}</p></article>`).join('')}</div></section><section class="gallery">${(p.gallery || []).map(g=>`<figure><img src="${safeURL(g.src)}" alt="${e(g.alt)}" loading="lazy"><figcaption>${e(g.caption)}</figcaption></figure>`).join('')}</section><a class="text-link end-link" href="#portfolio">← Back to all projects</a>`;
+ return `<section class="page-heading"><a class="text-link" href="#portfolio">← All projects</a><p class="eyebrow project-eyebrow">${e(p.category)}${p.year ? ` / ${e(p.year)}` : ''}</p><h1>${e(p.title)}</h1><p class="intro">${e(p.summary)}</p><div class="tags">${tags(p.tools)}</div>${p.placeholder ? '<p class="case-study-status">Full case study coming soon.</p>' : ''}</section><div class="detail-cover">${projectImage(p,i)}</div><section class="project-body section"><aside><p class="eyebrow">MY ROLE</p><p>${e(p.role)}</p><p class="eyebrow">TIMELINE</p><p>${e(p.timeline)}</p>${p.link ? `<a class="text-link" href="${safeURL(p.link)}" target="_blank" rel="noopener noreferrer">${e(p.linkLabel)} ↗</a>` : ''}</aside><div>${[['01','The challenge',p.challenge],['02','The process',p.process],['03','The outcome',p.outcome]].map(([n,t,c])=>`<article class="story"><p class="eyebrow">${n}</p><h2>${t}</h2><p>${e(c)}</p></article>`).join('')}</div></section><section class="gallery">${(p.gallery || []).map(g=>`<figure><img src="${safeURL(g.src)}" alt="${e(g.alt)}" loading="lazy"><figcaption>${e(g.caption)}</figcaption></figure>`).join('')}</section><a class="text-link end-link" href="#portfolio">← Back to all projects</a>`;
 }
 function resume() {
  const r=portfolio.resume;
@@ -65,6 +80,15 @@ function render() {
    view='portfolio'; html=p ? project(p) : '<section class="page-heading"><h1>Project not found.</h1><a href="#portfolio">Return to portfolio →</a></section>';
  } else html=home();
  $('#main').innerHTML=html;
+ document.querySelectorAll('.project-photo').forEach(img=>{
+   const hideBroken=()=>{img.hidden=true;};
+   img.addEventListener('error',hideBroken);
+   if(img.complete && !img.naturalWidth) hideBroken();
+ });
+ document.querySelectorAll('[data-work-jump]').forEach(a=>a.addEventListener('click',event=>{
+   event.preventDefault();
+   document.getElementById(a.dataset.workJump)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+ }));
  document.querySelectorAll('[data-page]').forEach(a=> {if(a.dataset.page===view) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');});
  document.title=`${portfolio.name} | ${view==='home'?'Engineering Portfolio':view.charAt(0).toUpperCase()+view.slice(1)}`;
  document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{
