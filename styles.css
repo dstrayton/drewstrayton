@@ -215,3 +215,21 @@ nav .nav-contact:hover { background:var(--blue-hover); color:white; }
 @media(max-width:760px) { .creative-hero { gap:30px; } .creative-hero h1 { font-size:64px; } .hero-statement { font-size:32px; } .hero-statement svg { display:none; } .creative-hero .intro,.about-text>p:not(.eyebrow) { font-size:16px; } .creative-hero .actions { gap:18px; } .creative-about { grid-template-columns:1fr; } .approach-cards { max-width:540px; width:calc(100% - 20px); margin:0 auto; } .approach-card { min-height:170px; } .line-sketch { max-height:180px; } .capabilities { gap:16px; } .capabilities>div+div { padding-left:16px; } .capabilities h3 { gap:9px; font-size:11px; letter-spacing:1.6px; } .capabilities p { font-size:14px; } }
 @media(max-width:600px) { .site-header { flex-wrap:nowrap; padding:16px 0; min-height:82px; gap:14px; } .brand .monogram { font-size:32px; } nav { width:auto; gap:14px; } nav a { padding:8px 0; font-size:12px; } nav .nav-contact { padding:8px 10px; } .creative-hero { grid-template-columns:1fr; padding:44px 0; gap:40px; } .creative-hero h1 { font-size:clamp(64px,17vw,92px); letter-spacing:-4px; margin-bottom:28px; } .hero-statement { font-size:39px; white-space:normal; } .creative-hero .eyebrow { font-size:10px; margin-bottom:26px; } .creative-hero .intro { max-width:100%; } .portrait-figure { width:100%; max-width:460px; margin:auto; } .portrait-figure figcaption { font-size:9px; letter-spacing:1.7px; } .creative-about { padding:44px 0; gap:40px; } .creative-about h2 { font-size:34px; } .creative-about .eyebrow { font-size:10px; margin-bottom:28px; } .education-journey { gap:16px; } .school-mark { font-size:38px; } .education-journey h3 { font-size:18px; } .education-journey p { font-size:13px; } .approach-card:nth-child(3) { margin-left:-8px; } .capabilities { grid-template-columns:1fr; padding:26px 0; gap:22px; } .capabilities>div+div { border-left:0; border-top:1px solid #dce0e7; padding:22px 0 0; } .capabilities h3 { font-size:12px; margin-bottom:10px; } .capabilities p { font-size:15px; } }
 @media(max-width:360px) { nav { gap:9px; } nav .nav-contact { padding:7px; } .approach-card h3 { font-size:21px; } }
+
+/* Tighter opening layout: align content to the top and remove empty portrait padding. */
+.creative-hero {
+  align-items:start;
+  padding-top:32px;
+  padding-bottom:48px;
+}
+.creative-hero .hero-copy { padding-top:8px; }
+.creative-hero .eyebrow { margin-bottom:24px; }
+.portrait-figure { align-self:start; }
+.portrait-grid { aspect-ratio:1 / 1; }
+@media(max-width:1000px) {
+  .creative-hero { padding-top:28px; }
+}
+@media(max-width:600px) {
+  .creative-hero { padding-top:26px; padding-bottom:36px; gap:28px; }
+  .creative-hero .hero-copy { padding-top:0; }
+}
