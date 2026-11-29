@@ -57,13 +57,14 @@ const portfolio = {
       "category": "Conceptual Design",
       "year": "",
       "summary": "A friendlier finger clip: a pediatric pulse oximeter concept combining a spring-loaded housing, a closed fingertip pocket, and a wrist strap to address everyday movement.",
-      "image": "assets/images/SPOheader.png",
-      "imageAlt": "Pediatric SpO₂ Clip project image",
+      "image": "assets/images/spo2/hero.png",
+      "imageAlt": "Pediatric SpO₂ clip concept rendered in a pediatric exam-room setting",
       "previewKind": "spo2",
       "tools": [
         "Fusion 360",
         "Mechanical design",
-        "Design for assembly",
+        "Draft analysis",
+        "Static-stress simulation",
         "Rendering & animation",
         "Cost estimation"
       ],
@@ -76,9 +77,9 @@ const portfolio = {
       "link": "",
       "linkLabel": "View project",
       "placeholder": false,
-      "caseTitle": "A friendlier\nfinger clip for kids.",
-      "caseIntro": "Designed around the problem of keeping a finger clip in place on a child’s moving hand.",
-      "caseOutcome": "The project brings together a pediatric-focused enclosure concept, a hinged CAD assembly, product visualizations, and a preliminary cost model. It provides a foundation for building and evaluating a physical prototype.",
+      "caseTitle": "A friendlier\nfinger clip.",
+      "caseIntro": "Designed around a small but frustrating problem: keeping a finger clip in place on a child’s moving hand.",
+      "caseOutcome": "The project brings together concept sketches, a hinged CAD assembly, electronics packaging, enclosure draft analysis, an initial structural simulation, rendered product views, and a presentation video. A preliminary cost model connects those design decisions to a proposed component list. Physical prototyping is the next step toward evaluating fit and retention.",
       "caseSections": [
         {
           "number": "01",
@@ -90,10 +91,18 @@ const portfolio = {
           ],
           "media": [
             {
-              "src": "assets/images/sketches.pdf",
-              "alt": "Early pediatric clip sketches and finger-placement studies",
-              "label": "Concept sketches",
-              "caption": "Add sketches showing the initial clip ideas, finger pocket, and strap placement."
+              "src": "assets/images/spo2/concept-sketches.png",
+              "alt": "Early form and retention sketches",
+              "label": "Early form and retention sketches",
+              "caption": "Early sketches explore the clip form, finger placement, and different ways to retain the device.",
+              "download": "assets/images/spo2/concept-sketches.pdf"
+            },
+            {
+              "src": "assets/images/spo2/final-sketches.png",
+              "alt": "Refined orthographic and perspective sketches",
+              "label": "Refined orthographic and perspective sketches",
+              "caption": "Refined views bring together the display, opening tabs, hinge, and adjustable strap.",
+              "download": "assets/images/spo2/final-sketches.pdf"
             }
           ]
         },
@@ -107,16 +116,40 @@ const portfolio = {
           ],
           "media": [
             {
-              "src": "",
-              "alt": "Closed white-and-blue pediatric pulse oximeter concept with wrist strap",
-              "label": "Closed view + wrist strap",
-              "caption": "Add the closed product rendering showing the strap and overall proportions."
+              "src": "assets/images/spo2/closed-render.png",
+              "alt": "Closed clip rendering",
+              "label": "Closed clip rendering",
+              "caption": "Rounded enclosure, display graphic, and blue finger-contact surfaces."
             },
             {
-              "src": "",
-              "alt": "Open clip showing the finger pocket and contact surfaces",
-              "label": "Open view / finger placement",
-              "caption": "Add the open rendering to explain the finger pocket and opening direction."
+              "src": "assets/images/spo2/open-render.png",
+              "alt": "Open clip rendering",
+              "label": "Open clip rendering",
+              "caption": "The open view reveals the finger-contact area and sensor opening."
+            },
+            {
+              "src": "assets/images/spo2/strap-render.png",
+              "alt": "Clip and wrist strap rendering",
+              "label": "Clip and wrist strap rendering",
+              "caption": "The longer strap provides an additional attachment around the wrist."
+            },
+            {
+              "src": "assets/images/spo2/overall-cad.png",
+              "alt": "Full strap CAD assembly",
+              "label": "Full strap CAD assembly",
+              "caption": "The full CAD assembly shows the strap geometry and adjustment holes."
+            },
+            {
+              "src": "assets/images/spo2/strap-ball.png",
+              "alt": "Ball-ended strap detail",
+              "label": "Ball-ended strap detail",
+              "caption": "Close-up of the ball-ended strap fastening feature."
+            },
+            {
+              "src": "assets/images/spo2/strap-pin.png",
+              "alt": "Barbed strap pin detail",
+              "label": "Barbed strap pin detail",
+              "caption": "Close-up of the barbed pin geometry explored for strap retention."
             }
           ]
         },
@@ -125,26 +158,90 @@ const portfolio = {
           "title": "Build the idea around a working mechanism.",
           "eyebrow": "MECHANICAL DEVELOPMENT",
           "body": [
-            "The Fusion 360 work developed the relationship between the upper and lower housings, hinge axis, and spring-loaded opening motion. A torsion spring and hinge rod form the basis of the clip mechanism. The opening action was also explored through assembly motion and visualization.",
-            "Housing development considered hollow shells, enclosure access, and space for the display and electronics. Internal supports, fastening details, and the route between the two halves are packaging considerations to resolve against the final component choices."
+            "The Fusion 360 assembly develops the upper and lower housings around a shared hinge axis. The rear view exposes the torsion spring and hinge rod, while the open and closed configurations communicate the clip’s range of motion.",
+            "The internal view considers how a representative PCB fits inside the enclosure, with mounting bosses, fasteners, and wire routing. These packaging features connect the exterior form to component access and assembly."
           ],
           "media": [
             {
-              "src": "",
-              "alt": "CAD assembly showing the clip hinge rod, torsion spring, and housing halves",
-              "label": "Exploded CAD assembly",
-              "caption": "Add an exploded view identifying the housings, hinge rod, spring, and electronics."
+              "src": "assets/images/spo2/closed-cad.png",
+              "alt": "Closed CAD assembly",
+              "label": "Closed CAD assembly",
+              "caption": "The assembled model establishes the relationship between the housing halves and finger-contact surfaces."
             },
             {
-              "src": "",
-              "alt": "Section or internal view of the clip housing and electronics packaging",
-              "label": "Internal packaging / section",
-              "caption": "Add a section or internal view showing shell thickness, component space, and fastening details."
+              "src": "assets/images/spo2/open-cad.png",
+              "alt": "Open CAD assembly",
+              "label": "Open CAD assembly",
+              "caption": "The opening view shows the hinge axis, spring region, and optical opening."
+            },
+            {
+              "src": "assets/images/spo2/hinge-cad.png",
+              "alt": "Hinge and torsion spring detail",
+              "label": "Hinge and torsion spring detail",
+              "caption": "The rear view exposes the hinge rod and torsion spring between the housing halves."
+            },
+            {
+              "src": "assets/images/spo2/pcb-cad.png",
+              "alt": "Internal electronics packaging",
+              "label": "Internal electronics packaging",
+              "caption": "A representative PCB is packaged within the upper enclosure alongside screw bosses and wire routing. The model illustrates packaging rather than a validated circuit design."
             }
           ]
         },
         {
-          "number": "04",
+          "title": "Consider how the shells would be made.",
+          "eyebrow": "DESIGN FOR MANUFACTURING",
+          "body": [
+            "Draft-analysis views examine the enclosure components, including internal walls, bosses, mounting features, and the hinge region. The color maps make changes in face orientation visible and help identify areas for further moldability review.",
+            "These views support an injection-molding design review. Final tooling direction, material, draft requirements, undercuts, and part-release details still need to be resolved together."
+          ],
+          "media": [
+            {
+              "src": "assets/images/spo2/top-draft.png",
+              "alt": "Upper housing draft analysis",
+              "label": "Upper housing draft analysis",
+              "caption": "Upper-shell analysis highlights internal walls, mounting bosses, and the sensor opening."
+            },
+            {
+              "src": "assets/images/spo2/top-cover-draft.png",
+              "alt": "Upper cover draft analysis",
+              "label": "Upper cover draft analysis",
+              "caption": "The cover view examines the screw features and display opening."
+            },
+            {
+              "src": "assets/images/spo2/bottom-draft.png",
+              "alt": "Lower housing draft analysis",
+              "label": "Lower housing draft analysis",
+              "caption": "The lower housing view includes hinge lugs, finger-contact geometry, and the optical opening."
+            },
+            {
+              "src": "assets/images/spo2/bottom-base-draft.png",
+              "alt": "Lower base draft analysis",
+              "label": "Lower base draft analysis",
+              "caption": "The base view shows the internal platform and mounting bosses."
+            }
+          ],
+          "number": "04"
+        },
+        {
+          "title": "Review the enclosure under load.",
+          "eyebrow": "STRUCTURAL SIMULATION",
+          "body": [
+            "A Fusion 360 static-stress study was used to explore the upper enclosure’s response to an applied load. The supplied safety-factor plot reports a minimum value of 9.162 for that study setup.",
+            "That result applies to the modeled materials, load, contacts, and constraints. The screenshot does not document all of those inputs, so it is presented as an initial simulation result rather than a verified load rating or evidence of clinical performance."
+          ],
+          "media": [
+            {
+              "src": "assets/images/spo2/fea.png",
+              "alt": "Upper enclosure static-stress safety-factor result",
+              "label": "Upper enclosure static-stress safety-factor result",
+              "caption": "Fusion 360 safety-factor plot: reported minimum 9.162 under the study’s modeled conditions."
+            }
+          ],
+          "number": "05"
+        },
+        {
+          "number": "06",
           "title": "Think beyond the outside shape.",
           "eyebrow": "PARTS, ASSEMBLY & COST",
           "body": [
@@ -156,38 +253,38 @@ const portfolio = {
               "src": "",
               "alt": "Preliminary bill of materials and cost-estimation spreadsheet",
               "label": "BOM + cost breakdown",
-              "caption": "Add the cost spreadsheet or a chart, including quantity and manufacturing assumptions."
+              "caption": "Cost-breakdown placeholder: add the BOM or cost workbook when ready."
             }
           ]
         },
         {
-          "number": "05",
+          "number": "07",
           "title": "Make the interaction easy to understand.",
           "eyebrow": "RENDERING & COMMUNICATION",
           "body": [
-            "Open and closed product views, a screen decal, and an assembly animation were developed to explain the concept in a presentation. The views communicate how the clip sits, how it opens, and how the wrist strap relates to the device.",
-            "These visualizations describe the proposed design. Physical fit, retention, sensor performance, and comfort remain to be evaluated with a prototype."
+            "Open and closed renderings communicate the device’s appearance, finger-contact surfaces, display, and strap. The contextual images place the concept in a pediatric setting, while the project video brings the design work together.",
+            "The display values are presentation graphics. Physical fit, retention, comfort, and measurement performance remain subjects for prototype testing."
           ],
           "media": [
             {
-              "src": "",
-              "alt": "Product presentation render of the pediatric clip in context",
-              "label": "Presentation / context render",
-              "caption": "Add the final product or clinical-context rendering here."
+              "src": "assets/images/spo2/open-context.png",
+              "alt": "Open clip in presentation context",
+              "label": "Open clip in presentation context",
+              "caption": "The open product rendering communicates the finger-entry area in the same setting as the hero image."
             }
           ]
         }
       ],
       "caseHero": {
-        "src": "",
-        "alt": "Final rendering of the pediatric pulse oximeter clip and wrist strap",
-        "label": "Final product rendering",
-        "caption": "Add your favorite finished view of the white-and-blue clip with its wrist strap."
+        "src": "assets/images/spo2/hero.png",
+        "alt": "Pediatric SpO₂ clip concept",
+        "label": "Pediatric SpO₂ clip concept",
+        "caption": "The final presentation render pairs the white-and-blue enclosure with a wrist-retention strap."
       },
       "caseVideo": {
-        "src": "",
-        "poster": "",
-        "caption": "Add your assembly or opening animation to show how the concept comes together."
+        "src": "assets/images/spo2/project-video.mp4",
+        "poster": "assets/images/spo2/hero.png",
+        "caption": "Project video presenting the pediatric clip concept and design development."
       },
       "caseNextSteps": [
         "Build a prototype and evaluate finger fit, placement, and opening force.",
