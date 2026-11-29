@@ -57,7 +57,7 @@ const portfolio = {
       "category": "Conceptual Design",
       "year": "",
       "summary": "A friendlier finger clip: a pediatric pulse oximeter concept combining a spring-loaded housing, a closed fingertip pocket, and a wrist strap to address everyday movement.",
-      "image": "",
+      "image": "assets/images/SPOheader.png",
       "imageAlt": "Pediatric SpO₂ Clip project image",
       "previewKind": "spo2",
       "tools": [
@@ -76,8 +76,8 @@ const portfolio = {
       "link": "",
       "linkLabel": "View project",
       "placeholder": false,
-      "caseTitle": "A friendlier\nfinger clip.",
-      "caseIntro": "Designed around a small but frustrating problem: keeping a finger clip in place on a child’s moving hand.",
+      "caseTitle": "A friendlier\nfinger clip for kids.",
+      "caseIntro": "Designed around the problem of keeping a finger clip in place on a child’s moving hand.",
       "caseOutcome": "The project brings together a pediatric-focused enclosure concept, a hinged CAD assembly, product visualizations, and a preliminary cost model. It provides a foundation for building and evaluating a physical prototype.",
       "caseSections": [
         {
@@ -90,7 +90,7 @@ const portfolio = {
           ],
           "media": [
             {
-              "src": "",
+              "src": "assets/images/sketches.pdf",
               "alt": "Early pediatric clip sketches and finger-placement studies",
               "label": "Concept sketches",
               "caption": "Add sketches showing the initial clip ideas, finger pocket, and strap placement."
