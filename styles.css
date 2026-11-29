@@ -338,4 +338,34 @@ nav .nav-contact:hover { background:var(--blue-hover); color:white; }
  .case-motion { padding:35px 0; }
  .case-motion h2 { font-size:30px; }
  .case-video-placeholder { min-height:210px; }
+  /* Fit project preview boxes to their images */
+.project-card .project-image {
+  height: auto;
+  aspect-ratio: auto;
+}
+
+.project-card .project-visual {
+  height: auto;
+}
+
+.project-card .project-visual:has(.project-photo:not([hidden]))
+.project-placeholder {
+  display: none;
+}
+
+.project-card .project-visual .project-photo {
+  position: static;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Keep illustrated placeholders sized when no photo is available */
+.project-card .project-placeholder {
+  aspect-ratio: 1.6;
+}
+
+.project-card .project-photo[hidden] {
+  display: none;
+}
 }
