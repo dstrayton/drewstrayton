@@ -354,3 +354,40 @@ nav .nav-contact:hover { background:var(--blue-hover); color:white; }
 .case-media-box .case-photo { display:block; width:100%; height:auto; }
 .case-media-box .case-photo[hidden] { display:none; }
 .case-media figcaption .text-link { display:inline-block; font-size:12px; color:var(--blue); }
+
+/* Final homepage copy, connector, and education alignment. */
+.creative-hero { position:relative; }
+.creative-hero .hero-copy { min-width:0; }
+.hero-statement { white-space:normal; font-size:clamp(35px,3.8vw,52px); letter-spacing:-1.8px; line-height:1.12; }
+.hero-tagline-lead { display:block; margin-bottom:5px; }
+.hero-tagline-accent { display:inline-block; color:var(--blue); }
+.hero-connector { position:absolute; inset:0; width:100%; height:100%; overflow:visible; fill:none; stroke:var(--blue); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; pointer-events:none; z-index:3; }
+.hero-connector path { vector-effect:non-scaling-stroke; }
+.portrait-figure figcaption { justify-content:center; text-align:center; margin-top:14px; }
+.education-journey { grid-template-columns:minmax(0,1fr) 70px minmax(0,1.25fr); gap:22px; align-items:stretch; }
+.education-journey>div { display:flex; flex-direction:column; min-width:0; }
+.education-journey .school-mark { height:56px; margin-bottom:18px; display:flex; align-items:center; }
+.education-journey h3:not(.sr-only) { margin:0 0 3px; }
+.education-journey .journey-arrow { display:flex; align-items:center; justify-content:center; align-self:center; margin:0; width:70px; }
+.journey-arrow svg { display:block; width:70px; height:40px; stroke:var(--blue); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+.education-journey .duke { height:56px; }
+.creative-about .about-text>p:not(.eyebrow) { max-width:none; }
+@media(max-width:1000px) {
+ .hero-statement { font-size:39px; }
+ .education-journey { grid-template-columns:minmax(0,1fr) 50px minmax(0,1.25fr); gap:16px; }
+ .education-journey .journey-arrow,.journey-arrow svg { width:50px; }
+}
+@media(max-width:760px) {
+ .hero-statement { font-size:34px; }
+ .hero-connector { display:none; }
+ .education-journey { grid-template-columns:minmax(0,1fr) 70px minmax(0,1.25fr); gap:22px; }
+ .education-journey .journey-arrow,.journey-arrow svg { width:70px; }
+}
+@media(max-width:600px) {
+ .hero-statement { font-size:clamp(35px,10vw,48px); }
+ .education-journey { grid-template-columns:minmax(0,1fr) 44px minmax(0,1.35fr); gap:12px; }
+ .education-journey .journey-arrow,.journey-arrow svg { width:44px; }
+ .education-journey .school-mark { margin-bottom:12px; }
+ .education-journey p { font-size:12px; }
+ .education-journey h3:not(.sr-only) { font-size:17px; }
+}
