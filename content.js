@@ -306,14 +306,15 @@ const portfolio = {
       "title": "Crayola Boat",
       "category": "Design & Build",
       "year": "",
-      "summary": "A Crayola-inspired boat designed and built for the Charlotte BYOB competition.",
-      "image": "",
-      "imageAlt": "Crayola Boat project image",
+      "summary": "A Crayola-inspired boat built for Charlotte’s BYOB competition, supported by a Duke Innovation Co-Lab grant and recognized with the Open Division Style Award.",
+      "image": "assets/images/crayola-boat/finalassembly.jpg",
+      "imageAlt": "Completed Crayola crayon box boat",
       "previewKind": "boat",
       "tools": [
-        "Boat design",
-        "Fabrication",
-        "Competition"
+        "CAD design",
+        "3D printing",
+        "Laser cutting",
+        "Fabrication"
       ],
       "role": "Project details coming soon.",
       "timeline": "Project timeline coming soon.",
@@ -323,7 +324,8 @@ const portfolio = {
       "gallery": [],
       "link": "",
       "linkLabel": "View project",
-      "placeholder": true
+      "placeholder": false,
+      "page": "crayola-boat.html"
     }
   ],
   "resume": {
