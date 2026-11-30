@@ -282,13 +282,14 @@ const portfolio = {
       "title": "Disc Golf Simulator",
       "category": "Design & Build",
       "year": "",
-      "summary": "A senior design project combining disc-mounted sensors and a simulated environment to turn a physical throw into a digital experience.",
-      "image": "",
-      "imageAlt": "Disc Golf Simulator project image",
+      "summary": "A senior design project connecting a wireless disc module, a physical throwing bay, and a playable virtual course.",
+      "image": "assets/images/disc-golf/finalbay.jpg",
+      "imageAlt": "Completed Team Fwooosh disc golf simulator bay",
       "previewKind": "disc",
       "tools": [
-        "Senior design",
-        "Sensors",
+        "System integration",
+        "Electronics",
+        "Fabrication",
         "Interactive experience"
       ],
       "role": "Project details coming soon.",
@@ -299,7 +300,8 @@ const portfolio = {
       "gallery": [],
       "link": "",
       "linkLabel": "View project",
-      "placeholder": true
+      "placeholder": false,
+      "page": "disc-golf.html"
     },
     {
       "id": "crayola-boat",
