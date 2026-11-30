@@ -87,7 +87,7 @@ const portfolio = {
           "eyebrow": "THE DESIGN PROBLEM",
           "body": [
             "A finger clip only serves its purpose while it stays in position. For children, a loose or easily displaced clip can mean interruptions and repeated repositioning. This project focuses on that interaction: how the device opens, where the finger sits, and what helps keep the clip attached as the hand moves.",
-            "The goal was to develop a more approachable pediatric concept that pairs the familiar clip format with additional retention. Comfort, fit, and ease of placement are design priorities to evaluate through prototyping."
+            "The goal was to develop a more approachable pediatric concept that pairs the familiar clip format with additional retention. Comfort, fit, and ease of placement are design priorities to evaluate through prototyping. Below are sketches of the initial design, focusing on an incorporated wristband, imagery for kids, and a rounded, comforting form."
           ],
           "media": [
             {
@@ -107,32 +107,15 @@ const portfolio = {
           ]
         },
         {
-          "number": "02",
-          "title": "Give the finger a place to settle.",
-          "eyebrow": "FORM & RETENTION",
+          "title": "CAD Design",
+          "eyebrow": "ENCLOSURE, ELECTRONICS & RETENTION",
           "body": [
-            "The concept uses a closed fingertip pocket rather than an open passage through the clip. This defines a stopping point for the finger and gives the housing a clear relationship to the hand. A wrist strap adds a second point of attachment, addressing the possibility of the clip being knocked or wriggled loose.",
-            "The smaller opening tabs sit at the fingertip end, away from the hand. The white-and-blue presentation and rounded form give the concept a softer visual character while keeping the opening action and display distinct."
+            "The CAD design divides each of the upper and lower shells into two halves, reducing material usage while creating internal space for the light diodes and PCB. The fingertip pocket is dual molded with a rubber cushion to provide a softer contact surface.",
+            "A torsion spring holds pressure on the finger and is kept in place using two press-fit caps. The hinge arrangement allows the clip to open for placement while keeping the spring and housing halves aligned.",
+            "All electronics are powered by a coin-cell battery and wired to the PCB, including the LCD and light diodes. The internal layout brings the circuit board, display, wiring, and sensor openings into the same compact enclosure.",
+            "The wrist strap provides additional retention and attaches using barbed features, eliminating the need for additional screws."
           ],
           "media": [
-            {
-              "src": "assets/images/spo2/closed-render.png",
-              "alt": "Closed clip rendering",
-              "label": "Closed clip rendering",
-              "caption": "Rounded enclosure, display graphic, and blue finger-contact surfaces."
-            },
-            {
-              "src": "assets/images/spo2/open-render.png",
-              "alt": "Open clip rendering",
-              "label": "Open clip rendering",
-              "caption": "The open view reveals the finger-contact area and sensor opening."
-            },
-            {
-              "src": "assets/images/spo2/strap-render.png",
-              "alt": "Clip and wrist strap rendering",
-              "label": "Clip and wrist strap rendering",
-              "caption": "The longer strap provides an additional attachment around the wrist."
-            },
             {
               "src": "assets/images/spo2/overall-cad.png",
               "alt": "Full strap CAD assembly",
@@ -150,18 +133,7 @@ const portfolio = {
               "alt": "Barbed strap pin detail",
               "label": "Barbed strap pin detail",
               "caption": "Close-up of the barbed pin geometry explored for strap retention."
-            }
-          ]
-        },
-        {
-          "number": "03",
-          "title": "Build the idea around a working mechanism.",
-          "eyebrow": "MECHANICAL DEVELOPMENT",
-          "body": [
-            "The Fusion 360 assembly develops the upper and lower housings around a shared hinge axis. The rear view exposes the torsion spring and hinge rod, while the open and closed configurations communicate the clip’s range of motion.",
-            "The internal view considers how a representative PCB fits inside the enclosure, with mounting bosses, fasteners, and wire routing. These packaging features connect the exterior form to component access and assembly."
-          ],
-          "media": [
+            },
             {
               "src": "assets/images/spo2/closed-cad.png",
               "alt": "Closed CAD assembly",
@@ -186,14 +158,14 @@ const portfolio = {
               "label": "Internal electronics packaging",
               "caption": "A representative PCB is packaged within the upper enclosure alongside screw bosses and wire routing. The model illustrates packaging rather than a validated circuit design."
             }
-          ]
+          ],
+          "number": "02"
         },
         {
           "title": "Consider how the shells would be made.",
           "eyebrow": "DESIGN FOR MANUFACTURING",
           "body": [
-            "Draft-analysis views examine the enclosure components, including internal walls, bosses, mounting features, and the hinge region. The color maps make changes in face orientation visible and help identify areas for further moldability review.",
-            "These views support an injection-molding design review. Final tooling direction, material, draft requirements, undercuts, and part-release details still need to be resolved together."
+            "Draft-analysis views examine the enclosure components, including internal walls, bosses, mounting features, and the hinge region. The color maps make changes in face orientation visible and help identify areas for further moldability review."
           ],
           "media": [
             {
@@ -221,14 +193,13 @@ const portfolio = {
               "caption": "The base view shows the internal platform and mounting bosses."
             }
           ],
-          "number": "04"
+          "number": "03"
         },
         {
           "title": "Review the enclosure under load.",
           "eyebrow": "STRUCTURAL SIMULATION",
           "body": [
-            "A Fusion 360 static-stress study was used to explore the upper enclosure’s response to an applied load. The supplied safety-factor plot reports a minimum value of 9.162 for that study setup.",
-            "That result applies to the modeled materials, load, contacts, and constraints. The screenshot does not document all of those inputs, so it is presented as an initial simulation result rather than a verified load rating or evidence of clinical performance."
+            "A Fusion 360 static-stress study was used to explore the upper enclosure’s response to an applied load. This is used to mimic the pressure it would feel when being pinched to open up the finger pocket. The supplied safety-factor easily exceeds the required limit."
           ],
           "media": [
             {
@@ -238,39 +209,57 @@ const portfolio = {
               "caption": "Fusion 360 safety-factor plot: reported minimum 9.162 under the study’s modeled conditions."
             }
           ],
-          "number": "05"
+          "number": "04"
         },
         {
-          "number": "06",
+          "number": "05",
           "title": "Think beyond the outside shape.",
-          "eyebrow": "PARTS, ASSEMBLY & COST",
+          "eyebrow": "LABOR & BILL OF MATERIALS (LBM)",
           "body": [
             "A preliminary bill of materials and cost model considered the housing halves, hinge covers, spring rod, torsion spring, optical components, display, battery, wrist strap, screws, and populated PCB. This extended the design exercise from an exterior concept to the parts and assembly work behind it.",
-            "The cost work uses estimates rather than supplier quotations or production results. The next step is to connect the model to a finalized parts list, manufacturing assumptions, and an assembly sequence. No final unit-cost claim is presented here."
+            "The cost work uses estimates rather than supplier quotations or production results. The next step is to connect the model to a finalized parts list, manufacturing assumptions, and an assembly sequence."
           ],
           "media": [
             {
-              "src": "",
-              "alt": "Preliminary bill of materials and cost-estimation spreadsheet",
-              "label": "BOM + cost breakdown",
-              "caption": "Cost-breakdown placeholder: add the BOM or cost workbook when ready."
+              "src": "assets/images/spo2/lbm.png",
+              "alt": "SpO₂ clip labor and bill of materials with component, assembly, packaging, tooling, and production-volume cost estimates",
+              "label": "Labor & bill of materials",
+              "caption": "LBM comparing component, assembly, tooling, and packaging cost estimates across production quantities of 5,000, 50,000, 150,000, and 500,000 units."
             }
           ]
         },
         {
-          "number": "07",
+          "number": "06",
           "title": "Make the interaction easy to understand.",
           "eyebrow": "RENDERING & COMMUNICATION",
           "body": [
-            "Open and closed renderings communicate the device’s appearance, finger-contact surfaces, display, and strap. The contextual images place the concept in a pediatric setting, while the project video brings the design work together.",
-            "The display values are presentation graphics. Physical fit, retention, comfort, and measurement performance remain subjects for prototype testing."
+            "Open and closed renderings communicate the device’s appearance, finger-contact surfaces, display, and strap. The contextual images place the concept in a pediatric setting, while the project video brings the design work together by simulating assembly."
           ],
           "media": [
+            {
+              "src": "assets/images/spo2/closed-render.png",
+              "alt": "Closed clip rendering",
+              "label": "Closed clip rendering",
+              "caption": "Rounded enclosure, display graphic, and blue finger-contact surfaces."
+            },
+            {
+              "src": "assets/images/spo2/open-render.png",
+              "alt": "Open clip rendering",
+              "label": "Open clip rendering",
+              "caption": "The open view reveals the finger-contact area and sensor opening."
+            },
+            {
+              "src": "assets/images/spo2/strap-render.png",
+              "alt": "Clip and wrist strap rendering",
+              "label": "Clip and wrist strap rendering",
+              "caption": "The longer strap provides an additional attachment around the wrist."
+            },
             {
               "src": "assets/images/spo2/open-context.png",
               "alt": "Open clip in presentation context",
               "label": "Open clip in presentation context",
-              "caption": "The open product rendering communicates the finger-entry area in the same setting as the hero image."
+              "caption": "The open product rendering communicates the finger-entry area in the same setting as the hero image.",
+              "wide": true
             }
           ]
         }
@@ -284,14 +273,9 @@ const portfolio = {
       "caseVideo": {
         "src": "assets/images/spo2/project-video.mp4",
         "poster": "assets/images/spo2/hero.png",
-        "caption": "Project video presenting the pediatric clip concept and design development."
+        "caption": "Assembly animation presenting the pediatric clip concept and its components."
       },
-      "caseNextSteps": [
-        "Build a prototype and evaluate finger fit, placement, and opening force.",
-        "Check strap adjustment and retention during representative hand movements.",
-        "Resolve optical alignment, electronics packaging, battery access, and cleaning details.",
-        "Validate the measurement system and refine the cost model using selected parts."
-      ]
+      "caseNextSteps": []
     },
     {
       "id": "disc-golf-simulator",
