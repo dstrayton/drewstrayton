@@ -278,32 +278,6 @@ const portfolio = {
       "caseNextSteps": []
     },
     {
-      "id": "speech-accessibility",
-      "title": "Speech Accessibility",
-      "category": "Conceptual Design",
-      "year": "2026",
-      "summary": "UX research exploring how phone-based financial support can help people with speech disabilities access assistance with greater confidence.",
-      "image": "assets/images/speech-accessibility/project-cover.svg",
-      "imageAlt": "Speech bubble and waveform illustration for the speech accessibility research case study",
-      "page": "speech-accessibility.html",
-      "tools": [
-        "UX Research",
-        "Interview Moderation",
-        "Research Synthesis",
-        "Systems Thinking"
-      ],
-      "role": "Researcher; conducted two interviews and took notes for three more, alongside shared team research responsibilities.",
-      "timeline": "Fall 2026 · Approximately two months",
-      "challenge": "Understand barriers in phone-based financial support for people with speech disabilities.",
-      "process": "Nine remote team interviews, iterative recruitment, qualitative synthesis, and system mapping.",
-      "outcome": "Four insights and two priority opportunity areas for future solution development.",
-      "gallery": [],
-      "link": "",
-      "linkLabel": "",
-      "previewKind": "speech",
-      "placeholder": false
-    },
-    {
       "id": "disc-golf-simulator",
       "title": "Disc Golf Simulator",
       "category": "Design & Build",
