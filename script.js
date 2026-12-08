@@ -9,6 +9,7 @@ function artwork(index = 0) {
 // Lightweight illustrations stand in for project photography until images are added.
 function projectPreview(p, i) {
  const illustrations = {
+ speech: `<path d="M105 65h230v128h-90l-40 30v-30H105Z M143 130h12m10-15v30m12-55v80m12-65v50m12-35v20m12-55v90m12-80v70m12-50v30m12-20v10m12-35v60m12-45v30m12-20h12"/>`,
  cystoscope: `<path d="M112 94q0-17 17-17h75q20 0 20 18v31q0 15-15 15h-40l-5 63h-30l-9-63h-13Z M224 99h101q14 0 14 13t-14 13H224 M144 94h51v27h-51Z M144 148h17 M142 177h20 M339 111h33"/><circle cx="125" cy="104" r="4"/>`,
  spo2: `<path d="m120 121 102-45q22-9 38 7l50 51q13 15-8 25l-98 42q-16 8-32-6l-49-44q-14-12-3-30Z M125 150l81 28 103-44 M204 178v23 M154 112l59-26 42 38-60 26Z M253 182q75 1 67 46t-77 13l-57-31"/><path d="m184 118 8-3 7 9 6-27 12 14 15-6"/>`,
  disc: `<ellipse cx="135" cy="147" rx="65" ry="20"/><path d="M70 147v9q65 38 130 0v-9 M184 118Q263 39 343 105" stroke-dasharray="5 7"/><rect x="267" y="119" width="107" height="74" rx="4"/><path d="M319 193v24m-28 0h58 M281 177l19-19 19 8 35-28"/><circle cx="135" cy="147" r="7"/>`,
