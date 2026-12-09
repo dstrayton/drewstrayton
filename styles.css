@@ -534,3 +534,116 @@ nav .nav-contact:hover { background:var(--blue-hover); color:white; }
 
 .speech-page .index a{border-bottom:0;padding:0;font-size:12px;color:var(--blue)}
 .speech-page .index{justify-content:flex-start}
+
+/* Review revision: enlarged waveform and responsive issue panel. */
+.speech-page .hero-panel{grid-template-columns:1.25fr 1fr;gap:40px}
+.speech-page .hero-panel h2{font-size:clamp(29px,3.4vw,43px);line-height:1.18}
+.speech-page .signal{height:240px;gap:12px}
+.speech-page .signal span{width:5px;height:calc(var(--h) * 1.7);flex-shrink:0}
+.speech-page .signal-label{font-size:11px;letter-spacing:1.5px;margin-top:12px}
+@media(max-width:900px){.speech-page .signal{gap:9px}.speech-page .signal span{width:4px}}
+@media(max-width:700px){.speech-page .hero-panel{grid-template-columns:1fr;gap:26px}.speech-page .signal{height:220px;gap:11px}.speech-page .signal span{height:calc(var(--h) * 1.6);width:5px}.speech-page .signal-label{font-size:10px}.speech-page .case-heading h1{font-size:clamp(38px,8vw,52px);letter-spacing:-1.7px}}
+
+.speech-page .title-second-line{white-space:nowrap}
+@media(max-width:700px){.speech-page .title-second-line{white-space:normal}}
+
+/* A subtle full-width background shift groups research sections 03–06. */
+.speech-page .research-background-band{position:relative;isolation:isolate}
+.speech-page .research-background-band::before{content:"";position:absolute;inset:0 calc((100% - 100vw)/2);background:#edf1f7;z-index:-1;pointer-events:none}
+.speech-page .research-background-band .chapter:last-child{padding-bottom:54px}
+@media(max-width:700px){.speech-page .research-background-band .chapter:last-child{padding-bottom:35px}}
+
+.speech-page .research-photo img{width:100%;height:auto;display:block;border-radius:2px}
+
+.speech-page .overview-intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px;align-items:center;margin:0 0 25px}
+.speech-page .overview-intro .copy p{margin-bottom:0}
+.speech-page .overview-illustration{margin:0;min-width:0}
+.speech-page .overview-illustration img{display:block;width:100%;height:auto}
+.speech-page .panel .insight-statement{font-size:19px;line-height:1.55;color:var(--ink)}
+.speech-page .insight-statement strong{font-weight:700}
+@media(max-width:760px){.speech-page .overview-intro{grid-template-columns:1fr}.speech-page .overview-illustration{max-width:440px;margin:auto}}
+
+/* Keep the overview illustration from creating an oversized gap before the next heading. */
+.speech-page .overview-intro{align-items:start;margin-bottom:12px;gap:24px}
+.speech-page .overview-illustration{align-self:start;width:100%;margin:0}
+.speech-page .overview-illustration img{height:230px;width:100%;object-fit:contain;object-position:center top}
+.speech-page #context .overview-intro + .copy > h3:first-child{margin-top:0;margin-bottom:20px}
+@media(max-width:760px){.speech-page .overview-intro{gap:16px}.speech-page .overview-illustration{justify-self:center}.speech-page .overview-illustration img{height:210px}}
+
+/* Larger overview artwork with a tighter text-to-illustration gap. */
+.speech-page .overview-intro{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;align-items:center;margin-bottom:14px}
+.speech-page .overview-illustration{width:100%;max-width:none;margin:0;align-self:center}
+.speech-page .overview-illustration img{display:block;width:100%;height:auto;max-height:none;object-fit:contain}
+@media(max-width:760px){.speech-page .overview-intro{grid-template-columns:1fr;gap:14px}.speech-page .overview-illustration{width:min(100%,440px);justify-self:center}.speech-page .overview-illustration img{height:auto}}
+
+/* Shared content edges and consistent vertical spacing throughout the case study. */
+.speech-page .chapter>div{min-width:0}
+.speech-page .chapter .copy{max-width:none;width:auto}
+.speech-page .chapter h2{max-width:none;margin:0 0 24px}
+.speech-page .chapter .eyebrow{margin-bottom:14px}
+.speech-page .chapter .copy p{margin:0 0 20px}
+.speech-page .chapter .copy p:last-child{margin-bottom:0}
+.speech-page .chapter .copy + .copy{margin-top:20px}
+.speech-page .chapter .copy h3{margin:24px 0 18px}
+.speech-page .chapter .pair,.speech-page .chapter .artifact{margin:24px 0}
+.speech-page .chapter .callout{max-width:none;margin:24px 0}
+.speech-page .overview-intro{display:block;margin:0 0 20px}
+.speech-page .overview-illustration{float:right;width:34%;max-width:330px;margin:0 0 16px 24px}
+.speech-page .overview-illustration img{display:block;width:100%;height:auto;max-height:none}
+.speech-page #context .overview-intro + .copy > h3:first-child{margin:24px 0 18px}
+.speech-page #context .callout,.speech-page #context .pair{clear:both}
+@media(max-width:760px){
+ .speech-page .overview-intro{display:flex;flex-direction:column;gap:18px;margin-bottom:20px}
+ .speech-page .overview-intro>.copy{order:0}
+ .speech-page .overview-illustration{order:1;float:none;width:min(75%,300px);max-width:300px;margin:0 auto}
+ .speech-page .chapter h2{margin-bottom:20px}
+}
+
+/* Research planning: illustration and numbered sample questions. */
+.speech-page .planning-layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:24px;align-items:center;margin:0 0 24px}
+.speech-page .planning-illustration{margin:0;min-width:0;width:100%}
+.speech-page .planning-illustration img{display:block;width:100%;height:auto}
+.speech-page .question-artifact{padding:26px 30px}
+.speech-page .question-artifact>.label{margin-bottom:12px}
+.speech-page .question-row{display:grid;grid-template-columns:48px minmax(0,1fr);gap:20px;align-items:start;padding:22px 0}
+.speech-page .question-row+.question-row{border-top:1px solid #d3dfef}
+.speech-page .question-number{font:italic 30px/1.3 Georgia,serif;color:var(--blue)}
+.speech-page .question-row blockquote{font-size:21px;line-height:1.6;max-width:none;margin:0;padding-left:22px;border-left:2px solid #d3dfef}
+.speech-page .question-row:last-child{padding-bottom:8px}
+/* Center the larger audio waveform within its panel column. */
+.speech-page .hero-audio{display:flex;align-items:center;justify-content:center;align-self:stretch;min-width:0}
+.speech-page .hero-audio .signal{width:100%;height:280px;gap:12px;margin:0;align-items:center;justify-content:center}
+.speech-page .hero-audio .signal span{width:6px;height:calc(var(--h) * 2)}
+@media(max-width:900px){.speech-page .hero-audio .signal{gap:9px}.speech-page .hero-audio .signal span{width:5px}}
+@media(max-width:760px){.speech-page .planning-layout{grid-template-columns:1fr;gap:20px}.speech-page .planning-illustration{width:min(75%,320px);justify-self:center}.speech-page .question-artifact{padding:20px}.speech-page .question-row{grid-template-columns:32px minmax(0,1fr);gap:12px;padding:18px 0}.speech-page .question-row blockquote{font-size:18px;padding-left:14px}.speech-page .question-number{font-size:25px}}
+@media(max-width:700px){.speech-page .hero-audio .signal{height:250px;gap:10px}.speech-page .hero-audio .signal span{width:5px;height:calc(var(--h) * 1.8)}}
+
+/* Team responsibilities: restrained icons and scannable individual contributions. */
+.speech-page #role .panel{padding:28px 30px;background:#fff}
+.speech-page .team-panel-header{display:flex;align-items:center;gap:18px;margin-bottom:22px;min-height:58px}
+.speech-page .team-panel-header .label{margin:0;color:var(--blue)}
+.speech-page .team-accent-rule{display:block;width:40px;height:3px;background:var(--blue);margin-top:13px}
+.speech-page .team-icon-crop{width:60px;height:60px;position:relative;overflow:hidden;flex:none}
+.speech-page .team-icon-crop img{position:absolute;width:96px;max-width:none;height:96px;object-fit:contain;left:-18px;top:-18px}
+.speech-page #role .panel:nth-child(2) .team-icon-crop img{width:128px;height:128px;left:-34px;top:-34px}
+.speech-page #role .panel h3{margin:0 0 20px;font-size:23px;line-height:1.35}
+.speech-page .individual-contributions{padding-left:20px;margin:0 0 20px;line-height:1.8}
+.speech-page .individual-contributions li{padding-left:4px;margin-bottom:4px}
+.speech-page .individual-contributions li::marker{color:var(--blue)}
+@media(max-width:700px){.speech-page #role .panel{padding:24px}.speech-page .team-panel-header{gap:14px}.speech-page #role .panel h3{font-size:22px}}
+
+/* All opportunity statements visible; a restrained accent identifies priorities. */
+.speech-page .opportunity-grid .hmw{background:#fff;border:1px solid var(--line)}
+.speech-page .opportunity-grid .hmw-priority{background:#f5f8fd;border-top:3px solid #6f92d7}
+.speech-page .opportunity-grid .hmw h3{margin-bottom:0}
+
+/* Personal contributions conclude each research phase. */
+.speech-page .personal-contribution{margin:28px 0 0;padding:24px 28px;background:#e4ecfa;border:1px solid #c9d7ee;border-left:4px solid var(--blue);border-radius:4px;break-inside:avoid}
+.speech-page .contribution-heading{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.speech-page .contribution-heading h3{font-size:13px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;margin:0;color:#1e4eac}
+.speech-page .contribution-mark{display:grid;place-items:center;flex:none;width:28px;height:28px;background:#fff;border:1px solid #c9d7ee;border-radius:50%;color:var(--blue);font-size:18px;line-height:1}
+.speech-page .personal-contribution ul{padding:0 0 0 20px;margin:0;color:#34435c;font-size:15px;line-height:1.75}
+.speech-page .personal-contribution li{padding-left:4px;margin-bottom:7px}
+.speech-page .personal-contribution li:last-child{margin-bottom:0}
+.speech-page .personal-contribution li::marker{color:var(--blue)}
+@media(max-width:700px){.speech-page .personal-contribution{padding:21px 20px;margin-top:24px}}
