@@ -304,6 +304,31 @@ const portfolio = {
       "placeholder": false
     },
     {
+      "id": "filament-finder",
+      "title": "Filament Finder",
+      "category": "Conceptual Design",
+      "year": "2026",
+      "summary": "An AI-assisted material selection tool that turns project details and ranked priorities into filament recommendations backed by experimental data, material descriptions, and customer reviews.",
+      "image": "images/filament-finder/hero-spool.png",
+      "imageAlt": "Mint-teal filament spool beside a material recommendation document",
+      "page": "filament-finder.html",
+      "tools": [
+        "Product Design",
+        "Python",
+        "LLM Agents",
+        "PCA"
+      ],
+      "role": "Product concept, interface design, data preparation, agent workflow, PCA analysis, and evaluation.",
+      "timeline": "Fall 2026",
+      "challenge": "Help beginner and intermediate makers select filament based on project needs.",
+      "process": "Combined experimental data, material descriptions, and customer reviews with a tool-using LLM workflow and an offline PCA comparison.",
+      "outcome": "A working Streamlit application and a 25-case baseline-versus-agent benchmark.",
+      "gallery": [],
+      "link": "https://530-final-strayton.streamlit.app/",
+      "linkLabel": "Open Filament Finder",
+      "placeholder": false
+    },
+    {
       "id": "disc-golf-simulator",
       "title": "Disc Golf Simulator",
       "category": "Design & Build",
