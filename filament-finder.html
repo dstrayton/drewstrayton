@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Filament Finder by Drew Strayton: an evidence-backed 3D printing material recommendation tool combining an LLM agent, experimental data, and PCA.">
+  <title>Filament Finder | Drew Strayton</title>
+  <link rel="stylesheet" href="css/filament-finder.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to project</a>
+  <header class="site-header wrap">
+    <!-- PORTFOLIO LINKS: keep these paths aligned with the main portfolio when integrating. -->
+    <a class="brand" href="index.html" aria-label="Drew Strayton, home">DS</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="work.html" aria-current="page">Portfolio</a><a href="index.html#about">About</a><a href="resume.html">Resume</a><a class="contact" href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+  <main class="wrap" id="main">
+    <a class="back" href="work.html">← Back to portfolio</a>
+    <section class="hero hero-refined" aria-labelledby="project-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Applied AI · Product design · 3D printing</p>
+        <h1 id="project-title">Filament <span class="serif">Finder.</span></h1>
+        <p class="intro">They know what they want to make.<br>Help them choose what to make it with.</p>
+        <p class="copy hero-description">An evidence-backed material selection tool for makers. Describe your project, rank your priorities, and compare eight filaments using test data, material descriptions, and customer reviews.</p>
+        <div class="actions"><a class="button" href="https://530-final-strayton.streamlit.app/" target="_blank" rel="noopener noreferrer">Try Filament Finder <span aria-hidden="true">↗</span></a><a class="text-link" href="#walkthrough">Watch the walkthrough <span aria-hidden="true">↓</span></a></div>
+        <p class="hero-note">Opens the Streamlit application in a new tab.</p>
+      </div>
+      <figure class="hero-art hero-art-refined">
+        <div class="drafting-stage">
+          <div class="art-meta"><span>Material selection study</span><span class="material-badge">8 materials</span></div>
+          <span class="registration tl" aria-hidden="true">+</span><span class="registration tr" aria-hidden="true">+</span>
+          <span class="registration bl" aria-hidden="true">+</span><span class="registration br" aria-hidden="true">+</span>
+          <!-- Generated decorative illustration, embedded so the page remains one portable HTML file.
+               The generic marks on the document are decorative, not experimental results. -->
+          <img class="filament-hero-image" src="images/filament-finder/hero-spool.png" width="1448" height="1086" alt="Mint-teal filament spool with ivory flanges, a loose filament strand, and a material recommendation document." decoding="async" fetchpriority="high">
+        </div>
+        <figcaption class="hero-art-caption"><p>Describe. Compare. Choose.</p><span>Eight materials. Evidence you can inspect.</span></figcaption>
+      </figure>
+    </section>
+
+    <nav class="jump-nav" aria-label="Project sections"><a href="#context">Overview</a><a href="#project-goals">The Components</a><a href="#interface">Web interface</a><a href="#backend">Backend</a><a href="#system">LLM</a><a href="#pca">ML model</a><a href="#data">Datasets</a><a href="#benchmark">Benchmark</a><a href="#experience">Example</a><a href="#walkthrough">Walkthrough</a></nav>
+
+    <section class="chapter overview-section" id="context" aria-labelledby="context-title">
+      <div class="overview-box">
+        <p class="eyebrow">Project overview</p>
+        <h2 id="context-title">Helping makers choose the right filament.</h2>
+        <p class="overview-summary">Turn a project description and ranked priorities into an evidence-backed material recommendation.</p>
+        <div class="overview-features">
+          <article class="overview-feature">
+            <img class="overview-icon" src="images/filament-finder/illustration-02.png" alt="" width="1280" height="1280" aria-hidden="true" loading="lazy" decoding="async">
+            <p class="eyebrow">What it does</p>
+            <h3>Connects projects to materials</h3>
+            <p>Takes in user priorities and project details and outputs a filament recommendation that best fits their needs from a database of 8 of the most common filament types: ABS, PETG, PLA, PLA+, PLA-CF, PLA-GLOW, PP, and TPU. The recommendation is rooted in experimental data, material descriptions, and real customer reviews that are evaluated and compared using AI to produce the best possible analysis.</p>
+          </article>
+          <article class="overview-feature">
+            <img class="overview-icon" src="images/filament-finder/illustration-03.png" alt="" width="1280" height="1280" aria-hidden="true" loading="lazy" decoding="async">
+            <p class="eyebrow">Why it matters</p>
+            <h3>Detailed comparison and data in one place</h3>
+            <p>Helps makers decide on the best possible filament type for their specific project by cutting out the need to research all filaments independently. Filament Finder allows them to compare strength, stiffness, flexibility, finish, printability, and cost of each available filament all in one place, giving them confidence they made the right choice.</p>
+          </article>
+          <article class="overview-feature">
+            <img class="overview-icon" src="images/filament-finder/illustration-04.png" alt="" width="1280" height="1280" aria-hidden="true" loading="lazy" decoding="async">
+            <p class="eyebrow">Who it is for</p>
+            <h3>Beginner and intermediate makers</h3>
+            <p>For people who know what they want to print but need help choosing the material. Best for people with 3D printing experience who lack the knowledge of what separates filament types.</p>
+          </article>
+        </div>
+
+        <div class="overview-bottom">
+          <section class="overview-usage" aria-labelledby="usage-title">
+            <h3 id="usage-title">How it’s used</h3>
+            <ul class="instructions"><li><div><strong>Describe the object and its use.</strong>For example, a rigid indoor enclosure or a flexible desk-toy sleeve.</div></li><li><div><strong>Rank at least three priorities.</strong>Choose distinct priorities in order of importance; add a fourth or fifth when useful.</div></li><li><div><strong>Request a recommendation.</strong>Compare the suggested material and alternative, then inspect test data, descriptions, reviews, and limitations.</div></li></ul>
+          </section>
+          <section class="overview-sources" aria-labelledby="sources-title">
+            <h3 id="sources-title">Dataset sources</h3>
+            <div class="overview-source">
+              <span class="source-dot" aria-hidden="true"></span>
+              <div><h4>Mendeley Data</h4><p>Experimental FDM print data with materials, process settings, roughness, hardness, load, stress, strain, and other measurements.</p><a href="https://data.mendeley.com/datasets/zd6td6svd6/2" target="_blank" rel="noopener noreferrer">Open quantitative source ↗</a></div>
+            </div>
+            <div class="overview-source">
+              <span class="source-dot" aria-hidden="true"></span>
+              <div><h4>Xometry</h4><p>Qualitative filament descriptions used to compare stated material properties with measured performance. The prepared material-description table also includes project-supplied reference costs in USD per 1 kg roll.</p><a href="https://www.xometry.com/resources/3d-printing/types-of-3d-printer-filaments/" target="_blank" rel="noopener noreferrer">Open qualitative source ↗</a></div>
+            </div>
+            <div class="overview-source">
+              <span class="source-dot" aria-hidden="true"></span>
+              <div><h4>Amazon customer reviews</h4><p>A review dataset containing customer ratings and written experiences with filament products. Relevant excerpts add practical printing context alongside the measured data.</p><a href="https://530-final-strayton.streamlit.app/" target="_blank" rel="noopener noreferrer">View review excerpts in the app ↗</a></div>
+            </div>
+          </section>
+        </div>
+      </div>
+      <figure class="media application-overview-image"><img src="images/filament-finder/application-overview.webp" width="1057" height="951" alt="Filament Finder interface with the Material Guide link, project description field, ranked-priority selectors, and the recommendation and supporting-evidence panels before submission." loading="lazy" decoding="async" style="width:100%;height:auto;display:block;border:1px solid #c4cbd6;border-radius:6px;"><figcaption>Filament Finder’s starting view: describe a project, rank at least three priorities, and request a recommendation. Supporting evidence appears after submission.</figcaption></figure>
+    </section>
+
+
+
+
+
+    <section class="chapter build-chapter" id="project-goals" aria-labelledby="goals-title">
+      <div class="section-head"><p class="eyebrow">How it was made</p><h2 id="goals-title">The Components</h2></div>
+      <p class="copy">This project called for a working interactive application that combines an LLM, a multi-step workflow, and a traditional machine-learning method with a meaningful output. I organized Filament Finder around the components below. Select a component to see how it was built and the design and technical decisions behind it.</p>
+      <div class="component-map" aria-label="Interactive system diagram">
+        <svg class="map-connections" viewBox="0 0 1200 555" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="map-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#526b92"/></marker></defs><g fill="none" stroke="#7288a7" stroke-width="1.7" marker-end="url(#map-arrow)"><path d="M170 240V315"/><path d="M430 435H340"/><path d="M600 315V240"/><path d="M1030 240V277H650V315"/><path d="M1100 240V315" marker-start="url(#map-arrow)"/><path d="M340 407H385V120H430" marker-start="url(#map-arrow)"/></g></svg>
+        <div class="component-node map-input"><svg class="map-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 7h26l10 11v39H14Z"/><path d="M40 7v12h10M23 27h5v5h-5zM33 29h10M23 39h5v5h-5zM33 41h10"/></svg><strong>Input</strong><span>Project description and ranked priorities</span><small>Collected in the web interface</small></div>
+<a class="component-node map-llm" href="#system"><svg class="map-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 10h38a6 6 0 0 1 6 6v27a6 6 0 0 1-6 6H29L17 59V49h-4a6 6 0 0 1-6-6V16a6 6 0 0 1 6-6Z"/><path d="m32 18 4 10 10 4-10 4-4 10-4-10-10-4 10-4Z"/></svg><strong>LLM</strong><span>Interprets the project, invokes tools, and explains the recommendation</span><small>Explore this component ↘</small></a>
+<a class="component-node map-data" href="#data"><svg class="map-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 7h26l10 11v39H14Z"/><path d="M40 7v12h10M22 28h21v19H22zM22 37h21M32 28v19"/></svg><strong>Datasets</strong><span>Experimental measurements, descriptions, reference prices, and customer reviews</span><small>Explore this component ↘</small></a>
+<a class="component-node map-interface" href="#interface"><svg class="map-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="11" y="10" width="42" height="32" rx="3"/><path d="M6 47h52v5H6zM24 47h16"/></svg><strong>Web interface</strong><span>Guided project input, recommendations, and evidence comparisons</span><small>Explore this component ↘</small></a>
+<a class="component-node map-backend" href="#backend"><svg class="map-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="8" width="46" height="48" rx="4"/><path d="M20 8v48M27 23l-5 5 5 5M43 23l5 5-5 5M36 20l-5 17"/></svg><strong>Backend</strong><span>Jupyter notebook: cleaning, preparation, and reproducible exports</span><small>Explore this component ↘</small></a>
+<a class="component-node map-pca" href="#pca"><svg class="map-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 9v45h47M18 42l11-15 11 6 13-17"/><circle cx="18" cy="42" r="3"/><circle cx="29" cy="27" r="3"/><circle cx="40" cy="33" r="3"/><circle cx="53" cy="16" r="3"/></svg><strong>ML model</strong><span>PCA summarizes relative hardness and stiffness for comparison</span><small>Explore this component ↘</small></a>
+      </div>
+    </section>
+
+    <section class="chapter build-chapter" id="interface" aria-labelledby="interface-title">
+      <div class="section-head"><p class="eyebrow">Designing the interaction</p><h2 id="interface-title">Web interface</h2></div>
+      <p class="copy interface-intro">Built in Streamlit around a project description and ranked priorities, the interface pairs a recommendation with an alternative and keeps the supporting evidence easy to explore.</p>
+      <h3 class="interface-decisions-label">Design / technical decisions.</h3>
+      <div class="interface-decisions-panel">
+        <article class="interface-decision"><div class="interface-visual"><img src="images/filament-finder/illustration-06.png" width="1536" height="1024" alt="Schematic project description field and three ranked-priority dropdowns." loading="lazy" decoding="async"></div><h4>Project and Priorities</h4><p>I chose to collect the project purpose and at least three priorities as the site&#x27;s inputs. The priority variables are mapped to distinct experimental values, making it easier for the LLM to compare materials even if the user description is missing some context. Using 3 priorities gives the LLM enough variables to compare without overburdening the user with ranking all possible options.</p></article>
+<article class="interface-decision"><div class="interface-visual"><img src="images/filament-finder/illustration-07.png" width="1536" height="1024" alt="Two schematic filament choice cards, showing a primary recommendation and an alternative." loading="lazy" decoding="async"></div><h4>Recommendation + Alternative</h4><p>I made the decision for the LLM to recommend a primary filament and an alternative. This gives the user the best two options to compare against in the test data, material description, and review sections below. The recommendation is accompanied by an AI summary of why these filaments are the best for their project. This gives the user context and reasoning specific to their goal.</p></article>
+<article class="interface-decision"><div class="interface-visual"><img src="images/filament-finder/illustration-08.png" width="1536" height="1024" alt="Schematic evidence tabs and decorative comparison bars, without numerical values." loading="lazy" decoding="async"></div><h4>Inspectable Evidence</h4><p>I included a section to compare the two materials based on data relevant to the priorities the user chose. This will validate the site&#x27;s choice while giving users context of real experimental data. The same is done for user reviews and material descriptions. To compare all materials, the user can use the &quot;Compare materials&quot; page.</p></article>
+      </div>
+      <aside class="interface-key-feedback" aria-labelledby="interface-feedback-title"><p class="eyebrow" id="interface-feedback-title">Key feedback</p><p>Feedback from the initial demonstration showed that priority terms such as stiffness, strength, and flexibility needed more explanation. I added a short description for every priority, with hover help at the point of selection and an explanation beneath the selected option. This helps users understand what each property means and when it matters for their project.</p></aside>
+    </section>
+
+    <section class="chapter build-chapter" id="backend" aria-labelledby="backend-title">
+      <div class="section-head"><p class="eyebrow">Offline preparation · Jupyter notebook</p><h2 id="backend-title">Backend</h2></div>
+      <p class="copy backend-intro">The preparation backend is a Jupyter notebook. It cleans the data from the datasets and prepares the analysis before user input, exporting consistent files that the application can read. The ML model is also used in this file.</p>
+      <div class="backend-layout">
+        <figure class="backend-figure"><div class="backend-drafting"><img src="images/filament-finder/illustration-09.png" alt="Illustration of source data tables passing through a preparation notebook into exported data files." width="1536" height="1024" loading="lazy" decoding="async"><div class="backend-labels"><span>Source tables</span><span>Preparation notebook</span><span>Prepared files</span></div></div></figure>
+        <div class="backend-decisions"><h3>Design / technical decisions</h3><article><h4>Consistent Test Data</h4><p>I made the decision to clean test data by filtering to only closed printers and 8 total filaments that were common for users. This kept data consistent and relevant.</p></article><article><h4>Align the material names</h4><p>Normalize labels so experimental measurements, descriptions, and reviews join to the same material.</p></article><article><h4>Choose the measurements</h4><p>I isolated Hardness and Modulus results to identify a pattern. When a clear trend existed, I knew I could use PCA to reduce data and isolate a shared category.</p></article><article><h4>Send new data to the app</h4><p>Cleaned data and PCA results are sent to the app file to be utilized by the LLM. This allowed me to use two separate files with the backend staying unchanged.</p></article></div>
+      </div>
+    </section>
+
+    <section class="chapter build-chapter" id="system" aria-labelledby="system-title">
+      <div class="section-head"><p class="eyebrow">Interpretation · tools · recommendation</p><h2 id="system-title">LLM</h2></div>
+      <p class="copy llm-intro">The LLM interprets the project and explains the recommendation. Python tools retrieve the material evidence and validate the structured response before the application displays the recommended filament and alternative.</p>
+      <div class="llm-workflow" aria-label="LLM workflow: understand, retrieve, recommend"><div class="llm-step"><img src="images/filament-finder/illustration-10.png" width="1280" height="1280" alt="" aria-hidden="true" loading="lazy" decoding="async"><h3>Understand</h3><p>Check project purpose</p></div><span class="llm-flow-arrow" aria-hidden="true">→</span><div class="llm-step"><img src="images/filament-finder/illustration-11.png" width="1280" height="1280" alt="" aria-hidden="true" loading="lazy" decoding="async"><h3>Retrieve</h3><p>Call evidence tools</p></div><span class="llm-flow-arrow" aria-hidden="true">→</span><div class="llm-step"><img src="images/filament-finder/illustration-12.png" width="1280" height="1280" alt="" aria-hidden="true" loading="lazy" decoding="async"><h3>Recommend</h3><p>Send the material choice to the UI</p></div></div>
+      <div class="llm-design"><h3>Design / technical decisions</h3><div class="llm-decision-grid"><article><h4>Compare to given data</h4><p>I made the choice to allow the LLM to recommend the best filament based on the text description and priorities. The LLM ranks filaments based on keywords and how they match up with the priorities based on test data.</p></article><article><h4>No New Data</h4><p>I made sure the LLM does not invent data outside of what it is given. It does not respond to any variables such as temperature or chemical compatibility unless they are in a review, description, or test result.</p></article><article><h4>Recommendation Response</h4><p>The LLM returns a brief overview of why the recommended filament is best for the project. I made sure it references data and reviews to give validity to the response.</p></article><article><h4>Red Teaming and Clarification</h4><p>I prompted the LLM to only give a recommendation when requests are in scope. Requests that are out of scope receive an &quot;unsupported&quot; message, and requests that need more info receive a clarification response inquiring more.</p></article></div></div>
+    </section>
+
+    <section class="chapter build-chapter" id="pca" aria-labelledby="pca-title">
+      <div class="section-head"><p class="eyebrow">Traditional machine learning · PCA</p><h2 id="pca-title">ML model</h2></div>
+      <p class="copy pca-layout-intro">PCA combines the shared pattern in hardness and modulus into a relative material profile, helping users compare stiffness and flexibility.</p>
+      <div class="pca-split-layout">
+        <div class="pca-left-decisions"><h3>Design / technical decisions</h3><div class="pca-two-decisions"><article><h4>Combined like data</h4><p>I utilized PCA to reduce data from hardness and modulus. Since both had a linear relationship, I eliminated stress on my model by combining the two into one PCA score.</p></article><article><h4>Material Score</h4><p>I created a material score graph to show the relationship between materials that are softer and less stiff and the ones that are harder and more stiff as shown below.</p></article></div></div>
+        <div class="pca-right-graphs" aria-label="PCA explained variance and material profile"><figure class="pca-result-figure"><img src="images/filament-finder/pca-variance.webp" width="695" height="374" alt="PCA explained variance: the first component retains 98.4 percent and the second component retains 1.6 percent." loading="lazy" decoding="async"><figcaption>PC1 retains 98.4% of variation in the two standardized material-average features. Retained variation is not recommendation accuracy.</figcaption></figure><figure class="pca-result-figure"><img src="images/filament-finder/pca-material-profile.webp" width="889" height="440" alt="Relative hardness and stiffness PCA profile for eight materials. TPU and PP have the lowest PC1 scores; PLA and PLA+ have the highest." loading="lazy" decoding="async"><figcaption>The relative material profile appears in the application when flexibility or stiffness is selected. Original measurements remain available for comparison.</figcaption></figure></div>
+      </div>
+    </section>
+
+    <section class="chapter build-chapter" id="data" aria-labelledby="data-title">
+      <div class="section-head"><p class="eyebrow">Sources · measured evidence · interpretation</p><h2 id="data-title">Datasets</h2></div>
+      <p class="copy datasets-intro">Three complementary datasets connect measured material performance with descriptions and real printing experiences.</p>
+      <div class="datasets-editorial-layout">
+        <div class="dataset-source-stack"><article class="dataset-source-card"><div class="dataset-icon-tile"><img src="images/filament-finder/illustration-15.png" width="1280" height="1280" alt="" aria-hidden="true" loading="lazy" decoding="async"></div><div class="dataset-source-copy"><h3>Experimental data</h3><p class="dataset-source-name">Mendeley Data</p><p class="dataset-source-count">453 closed-printer test rows</p><p class="dataset-source-detail">Stress · modulus · hardness · roughness</p></div></article><article class="dataset-source-card"><div class="dataset-icon-tile"><img src="images/filament-finder/illustration-16.png" width="1280" height="1280" alt="" aria-hidden="true" loading="lazy" decoding="async"></div><div class="dataset-source-copy"><h3>Material descriptions</h3><p class="dataset-source-name">Xometry + supplied prices</p><p class="dataset-source-count">8 supported materials</p><p class="dataset-source-detail">Properties · uses · USD per 1 kg roll</p></div></article><article class="dataset-source-card"><div class="dataset-icon-tile"><img src="images/filament-finder/illustration-17.png" width="1280" height="1280" alt="" aria-hidden="true" loading="lazy" decoding="async"></div><div class="dataset-source-copy"><h3>Customer reviews</h3><p class="dataset-source-name">Amazon review dataset</p><p class="dataset-source-count">704 cleaned review records</p><p class="dataset-source-detail">Ratings · printing experiences</p></div></article></div>
+      </div>
+    </section>
+
+    <section class="chapter build-chapter" id="benchmark" aria-labelledby="benchmark-title">
+      <div class="section-head"><p class="eyebrow">Benchmark</p><h2 id="benchmark-title">Is it reliable?</h2></div>
+      <p class="copy benchmark-overview">The benchmark compares a tool-using agent with a baseline using the same model. It evaluates whether the system responds appropriately and references available evidence.</p>
+      <figure class="benchmark-completed-figure"><img src="images/filament-finder/benchmark-results.webp" width="2048" height="1034" alt="Benchmark comparison across 25 cases per approach. Baseline and agent both pass output validation in 23 of 25 cases, or 92 percent, and match the expected response status in 21 of 25 cases, or 84 percent." loading="lazy" decoding="async"><figcaption>Both approaches scored equally on these automated checks. Output validation checks structure and source references; it does not establish recommendation quality.</figcaption></figure>
+      <div class="benchmark-proof"><a class="benchmark-csv-download" href="data/filament-benchmark-results.csv" download="results(2).csv">Download original benchmark results (CSV) <span aria-hidden="true">↓</span></a><p>The original CSV contains all 50 evaluation rows, including errors, response statuses, and timing.</p></div>
+      <div class="benchmark-six-grid">
+        <article class="benchmark-info-box"><h3>Test design</h3><p>I created 25 cases covering common projects, competing priorities, unclear requests, and unsupported requirements. Both approaches run on each case, producing 50 evaluations.</p><ul><li><strong>8 ordinary:</strong> clear, everyday printing projects.</li><li><strong>6 tradeoff:</strong> projects with competing material priorities.</li><li><strong>2 ambiguous:</strong> requests that need a clearer object or purpose.</li><li><strong>9 edge:</strong> requests outside the available materials or evidence.</li></ul><p class="benchmark-small">Each case has an expected status before the run: recommend, clarify, or insufficient_evidence.</p></article>
+        <article class="benchmark-info-box"><h3>Criteria</h3><ul><li><strong>Structured output and sources:</strong> does the answer pass the application’s validation?</li><li><strong>Expected-status match:</strong> does the response recommend, clarify, or decline as expected?</li><li><strong>Latency:</strong> how long does each evaluation take?</li></ul><p class="benchmark-small">Agent recommendations also require the comparison tool and material-evidence retrieval for both chosen materials. Source-reference checks do not automatically establish factual correctness.</p></article>
+        <article class="benchmark-info-box"><h3>Results</h3><p>Both baseline and agent passed output validation on <strong>23 of 25 cases (92%)</strong> and matched the expected response status on <strong>21 of 25 cases (84%)</strong>.</p><p>Mean evaluation time was <strong>11.85 seconds for the baseline</strong> and <strong>17.11 seconds for the agent</strong>. Both approaches recorded two ValueError failures.</p></article>
+        <article class="benchmark-info-box"><h3>Baseline</h3><p>Both approaches use the same model, initial request assessment, and structured-answer validation.</p><p><strong>Baseline:</strong> receives the full material evidence upfront and submits its answer without retrieval tools.</p><p><strong>Agent:</strong> retrieves evidence through callouts to the data before submitting its answer.</p></article>
+        <article class="benchmark-info-box"><h3>Failure cases</h3><p>Both approaches encountered the same four unsuccessful outcomes:</p><ul><li><strong>CASE-14:</strong> declined a noncritical prototype bracket when a recommendation was expected.</li><li><strong>CASE-20 and CASE-21:</strong> ended with ValueError for a certified 150°C performance request and an exact-current-price request.</li><li><strong>CASE-23:</strong> asked for clarification on contradictory rigid-and-stretchy requirements when an unsupported response was expected.</li></ul></article>
+        <article class="benchmark-info-box"><h3>What I learned</h3><p>It was interesting to see that the agent with retrieval tools and the baseline received the same score. It was also notable that the models were unable to produce a result for a few of the test scenarios. The main thing I learned is that the models are not always able to get a perfect result, and you need to create a detailed prompt to make sure the LLM is not misused by users.</p></article>
+      </div>
+    </section>
+
+
+
+
+
+
+
+    <section class="chapter build-chapter" id="experience" aria-labelledby="experience-title">
+      <div class="section-head"><p class="eyebrow">Example interaction</p><h2 id="experience-title">A replacement drawer handle.</h2></div>
+      <div class="example-intro"><p class="copy">Follow a captured interaction from the project description to the recommendation and supporting test data.</p><a class="button" href="https://530-final-strayton.streamlit.app/" target="_blank" rel="noopener noreferrer">Try this in the application <span aria-hidden="true">↗</span></a></div>
+      <article class="example drawer-example-summary"><p class="eyebrow">The project</p><p class="prompt">“A replacement drawer handle that feels firm and withstands repeated pulling.”</p><div class="rank-list" aria-label="Example priority order"><span>Strength first</span><span>Stiffness second</span><span>Surface finish third</span></div></article>
+      <div class="drawer-example-grid">
+        <article class="drawer-example-step"><h3>Describe the project and rank priorities</h3><p>The user describes the replacement handle, then puts strength first, stiffness second, and surface finish third.</p><figure><img class="" src="images/filament-finder/example-project-input.webp" width="559" height="269" alt="Project input: A replacement drawer handle that feels firm and withstands repeated pulling." loading="lazy" decoding="async"><figcaption>The description states the object and intended use.</figcaption></figure><figure><img class="" src="images/filament-finder/example-priorities.webp" width="516" height="459" alt="Priorities ranked Strength first, Stiffness second, and Surface finish third; explanatory help appears beneath selected priorities." loading="lazy" decoding="async"><figcaption>Priority descriptions help the user distinguish resistance to breaking from resistance to bending.</figcaption></figure></article>
+        <article class="drawer-example-step"><h3>Receive a recommendation and alternative</h3><p>The application recommends <strong>PETG</strong> and offers <strong>PLA+</strong> as the alternative. Its explanation connects the material choice to the ranked needs.</p><figure><img class="" src="images/filament-finder/example-recommendation.webp" width="615" height="507" alt="Captured result recommends PETG with PLA+ as the alternative and explains the strength, stiffness, and surface-finish tradeoffs." loading="lazy" decoding="async"><figcaption>The captured response makes the tradeoff explicit: PETG has higher peak stress and lower roughness in the displayed comparison, while PLA+ has higher modulus.</figcaption></figure></article>
+      </div>
+      <div class="drawer-evidence-layout"><div class="drawer-evidence-copy"><p class="eyebrow">Explore the evidence</p><h3>Compare the properties behind the choice.</h3><p>The Test data tab shows the two materials against the user’s top three priorities:</p><ul><li><strong>Strength:</strong> PETG 35.54 MPa; PLA+ 34.94 MPa peak stress.</li><li><strong>Stiffness:</strong> PETG 2,170.38 MPa; PLA+ 3,125.41 MPa modulus.</li><li><strong>Surface finish:</strong> PETG 4.07; PLA+ 4.85 average roughness, where lower is smoother.</li></ul><p>This lets the user inspect the comparison rather than relying only on the generated explanation. The other tabs provide material descriptions, customer reviews, and limitations.</p></div><figure class="drawer-evidence-image"><img class="" src="images/filament-finder/example-test-data.webp" width="602" height="780" alt="Test data compares PETG and PLA+: peak stress 35.54 versus 34.94 MPa; modulus 2170.38 versus 3125.41 MPa; average roughness 4.07 versus 4.85." loading="lazy" decoding="async"><figcaption>Actual test-data comparisons from the same drawer-handle interaction.</figcaption></figure></div>
+    </section>
+
+    <section class="chapter build-chapter" id="walkthrough" aria-labelledby="walkthrough-title">
+      <div class="section-head"><p class="eyebrow">Video walkthrough</p><h2 id="walkthrough-title">See a material decision<br>from input to explanation.</h2></div>
+      <p class="copy body-offset">Watch a recorded walkthrough of Filament Finder, from project input to the material recommendation and supporting comparisons.</p>
+      <figure class="media walkthrough-recording"><video controls playsinline preload="metadata" poster="images/filament-finder/application-overview.webp" aria-label="Filament Finder walkthrough video"><source src="video/filament-finder-walkthrough.mp4" type="video/mp4">Your browser does not support this video. <a href="video/filament-finder-walkthrough.mp4">Open the walkthrough recording.</a></video></figure>
+    </section>
+    <div class="end-strip"><p>A clearer path from project to material.</p><a class="button" href="https://530-final-strayton.streamlit.app/" target="_blank" rel="noopener noreferrer">Explore Filament Finder <span aria-hidden="true">↗</span></a></div>
+  </main>
+  <footer class="site-footer wrap"><p>Drew Strayton · Filament Finder · Fall 2026</p><a href="#top">Back to top ↑</a></footer>
+
+</body>
+</html>
